@@ -2,7 +2,23 @@
 
 **Self-hosted personal trainer management, built with pure PHP.**
 
+[![PHP checks](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml/badge.svg)](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml)
+[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
+[![SQLite](https://img.shields.io/badge/SQLite-PDO-003B57)](https://www.sqlite.org/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Languages: EN / TR](https://img.shields.io/badge/Languages-EN%20%2F%20TR-blue)](#configuration-and-deployment)
+
 TrainerRoster brings trainer–member assignments, lesson scheduling, attendance, session credits and member progress into a single mobile-first web application. It is designed for personal trainers and small training studios that want control over their own data without a separate database server or PHP framework.
+
+[Quick start](#quick-start) · [Features](#features) · [Local demo](#try-a-local-demo) · [Architecture](#architecture) · [Testing](#testing)
+
+## Why TrainerRoster?
+
+- **Self-hosted:** keep application data in your own SQLite database.
+- **Operational integrity:** lesson conflicts, attendance, credit debits and cancellation refunds are handled by server-side rules and database transactions.
+- **Minimal setup:** no Composer packages or separate database server; compiled CSS is included.
+- **Three distinct roles:** admin, trainer and member, with server-side role and ownership checks.
+- **Verified regression coverage:** 232 checks across five suites; the initial source commit passed GitHub Actions on PHP 8.3 and 8.4.
 
 ## Features
 
@@ -106,7 +122,7 @@ php tests/translation_regression.php
 php tests/http_regression.php
 ```
 
-The five suites contain **232 regression checks**: 9 release/configuration, 36 authentication, 27 lesson integrity, 23 localization and 137 HTTP/installation checks. All passed in the local pre-branding release candidate. The HTTP suite starts an isolated loopback PHP server and installs a temporary synthetic database; it requires `proc_open` and `allow_url_fopen`. No production database or credentials are used. CI is configured for PHP 8.3 and 8.4; hosted CI results are not yet verified. Browser and native WebView testing are separate.
+The five suites contain **232 regression checks**: 9 release/configuration, 36 authentication, 27 lesson integrity, 23 localization and 137 HTTP/installation checks. All passed in the local release candidate and in [GitHub Actions for the initial source commit](https://github.com/erenkoyuncu/trainer-roster/actions/runs/46022728186) on PHP 8.3 and 8.4. The HTTP suite starts an isolated loopback PHP server and installs a temporary synthetic database; it requires `proc_open` and `allow_url_fopen`. No production database or credentials are used. CI runs on PHP 8.3 and 8.4 for pushes and pull requests. Browser and native WebView testing are separate.
 
 To rebuild the CSS after modifying styles or templates:
 
