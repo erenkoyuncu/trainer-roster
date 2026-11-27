@@ -1,0 +1,24 @@
+{
+  "name": "trainer-roster",
+  "version": "1.0.0",
+  "description": "TrainerRoster \u2014 self-hosted personal trainer management (Tailwind CSS build)",
+  "scripts": {
+    "dev:css": "npx @tailwindcss/cli -i ./resources/css/app.css -o ./public/assets/css/app.css --watch",
+    "build:css": "npx @tailwindcss/cli -i ./resources/css/app.css -o ./public/assets/css/app.css --minify"
+  },
+  "keywords": [
+    "php",
+    "fitness",
+    "personal-trainer",
+    "sqlite",
+    "self-hosted"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "tailwindcss": "^4.3.3"
+  },
+  "private": true
+}

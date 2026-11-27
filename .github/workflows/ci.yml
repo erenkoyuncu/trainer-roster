@@ -1,0 +1,41 @@
+name: PHP checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.3', '8.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_sqlite, sqlite3, mbstring
+          coverage: none
+      - name: PHP syntax
+        run: find app bootstrap config database public resources routes scripts tests -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Clean install and regression tests
+        env:
+          APP_ENV: local
+          APP_DEBUG: 'false'
+          DB_DATABASE: database/demo.sqlite
+        run: |
+          php scripts/check.php
+          php database/migrate.php
+          php database/migrate.php
+          php database/seed_admin.php ci-admin@example.invalid >/dev/null
+          if DB_DATABASE=database/database.sqlite php database/seed_demo.php --demo; then echo 'Unexpected regular database seed success'; exit 1; fi
+          php database/seed_demo.php --demo
+          if php database/seed_demo.php --demo; then echo 'Unexpected duplicate seed success'; exit 1; fi
+          if APP_ENV=production php database/seed_demo.php --demo; then echo 'Unexpected production seed success'; exit 1; fi
+          php tests/release_regression.php
+          php tests/auth_regression.php
+          php tests/lesson_regression.php
+          php tests/translation_regression.php
+          php tests/http_regression.php
+          php -r '$pdo=new PDO("sqlite:database/demo.sqlite"); if ($pdo->query("PRAGMA integrity_check")->fetchColumn()!=="ok" || $pdo->query("PRAGMA foreign_key_check")->fetch()) exit(1);'

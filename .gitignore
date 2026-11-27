@@ -1,0 +1,55 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local databases and SQLite sidecars
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-*
+*.sqlite3-*
+*.db-*
+
+# Runtime files
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# Dependencies and editor state
+/node_modules/
+/vendor/
+/.claude/
+/.idea/
+/.vscode/
+
+# Archives and local backups
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bak
+*.backup
+*.sql.gz
+*.sql
+!/database/migrations/*.sql
+*.dump
+*.old
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Internal upgrade notes and local release preparation
+/FAZ*_KURULUM.md
+/LICENSE-MIT.template

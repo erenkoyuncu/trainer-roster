@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# Defense-in-depth.
+#
+# ESAS GUVENLIK COZUMU: DocumentRoot dogrudan bu projenin public/ dizini
+# olmalidir. Bu dosya yalnizca DocumentRoot yanlislikla proje koku
+# (veya C:/laragon/www) olarak kaldiginda ikinci bir savunma katmanidir.
+#
+# Laragon icin dogru vhost:
+#   define ROOT "C:/laragon/www/gym-webview-starter/public"
+# ---------------------------------------------------------------------------
+
+Options -Indexes
+
+# Nokta ile baslayan tum dosyalar (.env, .env.local, .gitignore, ...)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Uygulama ici dosya uzantilari
+<FilesMatch "(?i)\.(env|sqlite(?:3)?(?:-[a-z]+)?|db(?:-[a-z]+)?|sql|log|md|ini|lock|dist|bak|old|zip|rar|7z|gz|tar|key|pem|p12|pfx|backup)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Internal dizinler
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|scripts|node_modules|vendor|\.git|\.github|\.claude)(/|$) - [F,L,NC]
+
+    # Alt dizinlerden .env erisimi
+    RewriteRule (^|/)\.env - [F,L,NC]
+</IfModule>

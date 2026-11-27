@@ -1,0 +1,2234 @@
+@import "tailwindcss";
+
+/* PHP view'lari Tailwind'in varsayilan tarama kapsaminda degildir. */
+@source "../views/**/*.php";
+@source "../../public/assets/js/**/*.js";
+
+/* Tema, class degil attribute ile degisir (data-theme="dark"). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ==========================================================================
+   GYM APP — soft fitness design system
+   --------------------------------------------------------------------------
+   Palet 5 renkten ibarettir; yeni hue yoktur. Tum yuzey ve durum tonlari
+   bu beslinin yumusak turevleridir.
+   ========================================================================== */
+
+/* Semantic tokenlari Tailwind utility'lerine baglar.
+   @theme inline: deger runtime'da var() ile cozulur, boylece tema
+   degisimi utility'lere de aninda yansir.
+   Uretilen ornekler: bg-app-surface, text-app-muted, border-app-border */
+@theme inline {
+    --color-app-bg: var(--app-bg);
+    --color-app-surface: var(--app-surface);
+    --color-app-surface-soft: var(--app-surface-soft);
+    --color-app-surface-strong: var(--app-surface-strong);
+    --color-app-input: var(--app-input-bg);
+    --color-app-text: var(--app-text);
+    --color-app-secondary-text: var(--app-text-secondary);
+    --color-app-muted: var(--app-text-muted);
+    --color-app-border: var(--app-border);
+    --color-app-border-strong: var(--app-border-strong);
+    --color-app-primary: var(--app-primary);
+    --color-app-primary-text: var(--app-primary-text);
+    --color-app-primary-hover: var(--app-primary-hover);
+    --color-app-primary-strong: var(--app-primary-strong);
+    --color-app-primary-soft: var(--app-primary-soft);
+    --color-app-secondary: var(--app-secondary);
+    --color-app-secondary-strong: var(--app-secondary-strong);
+    --color-app-secondary-soft: var(--app-secondary-soft);
+    --color-app-positive: var(--app-positive);
+    --color-app-warning: var(--app-warning);
+    --color-app-nav: var(--app-nav-bg);
+    --color-app-nav-active: var(--app-nav-active);
+    --color-app-progress: var(--app-progress);
+}
+
+@theme {
+    /* Renkler @theme'de SABIT DEGILDIR: runtime'da color theme presetleri
+       tarafindan --app-* degiskenleriyle belirlenir (bkz. 'COLOR THEME'). */
+
+    /* --- Tipografi: tek aile, yumusak humanist ------------------------- */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system,
+                 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+
+    --text-2xs: 0.6875rem;      /* 11px */
+    --text-2xs--line-height: 1.45;
+
+    /* --- Yumusak yaricaplar -------------------------------------------- */
+    --radius-control: 12px;
+    --radius-card: 18px;
+    --radius-sheet: 24px;
+
+    /* --- Cok hafif golgeler (glow YOK) --------------------------------- */
+    --shadow-soft: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.05), 0 10px 24px rgba(0, 0, 0, 0.09);
+
+    /* --- Uygulama olculeri --------------------------------------------- */
+    --spacing-gutter: 16px;
+    --spacing-tab: 64px;
+}
+
+/* ==========================================================================
+   COLOR THEME SYSTEM
+   --------------------------------------------------------------------------
+   Iki bagimsiz eksen:
+     APPEARANCE   html[data-theme="light"|"dark"]        (system => cozulmus deger)
+     COLOR THEME  html[data-color-theme="<preset>"]      (8 preset)
+
+   Her preset kendi renk grubunu kullanir; hicbir ekranda tum paletler
+   ayni anda bulunmaz. Tum metin/zemin ciftleri WCAG AA (>=4.5:1) dogrulanmistir.
+   Varsayilan: community + system.
+   ========================================================================== */
+
+/* Attribute henuz yazilmamissa (JS kapali vb.) guvenli varsayilan. */
+:root {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F3F4F6;
+    --app-surface-strong: #E6E9ED;
+    --app-input-bg: #FFFFFF;
+    --app-text: #1D3557;
+    --app-text-secondary: #475261;
+    --app-text-muted: #696969;
+    --app-border: rgba(29, 53, 87, 0.12);
+    --app-border-strong: rgba(29, 53, 87, 0.22);
+    --app-primary: #FF6B35;
+    --app-primary-text: #192D4A;
+    --app-primary-hover: #E47A58;
+    --app-primary-strong: #B54C26;
+    --app-primary-soft: rgba(255, 107, 53, 0.14);
+    --app-secondary: #457B9D;
+    --app-secondary-strong: #427595;
+    --app-secondary-soft: rgba(69, 123, 157, 0.18);
+    --app-positive: #2D6A4F;
+    --app-warning: #B54C26;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #B54C26;
+    --app-progress: #FF6B35;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='performance'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F2F2F4;
+    --app-surface-strong: #E6E6E8;
+    --app-input-bg: #FFFFFF;
+    --app-text: #1A1A2E;
+    --app-text-secondary: #293240;
+    --app-text-muted: #36454F;
+    --app-border: rgba(26, 26, 46, 0.12);
+    --app-border-strong: rgba(26, 26, 46, 0.22);
+    --app-primary: #E63946;
+    --app-primary-text: #0F0F1B;
+    --app-primary-hover: #D1535F;
+    --app-primary-strong: #C5303C;
+    --app-primary-soft: rgba(230, 57, 70, 0.14);
+    --app-secondary: #36454F;
+    --app-secondary-strong: #36454F;
+    --app-secondary-soft: rgba(54, 69, 79, 0.18);
+    --app-positive: #36454F;
+    --app-warning: #C5303C;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #C5303C;
+    --app-progress: #E63946;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='performance'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #1A1A2E;
+    --app-surface: #36454F;
+    --app-surface-soft: #46535D;
+    --app-surface-strong: #515E67;
+    --app-input-bg: #252538;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #E4E5E7;
+    --app-text-muted: #D4D4D8;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #E63946;
+    --app-primary-text: #10101D;
+    --app-primary-hover: #EA5560;
+    --app-primary-strong: #F6B6BB;
+    --app-primary-soft: rgba(230, 57, 70, 0.20);
+    --app-secondary: #F8F9FA;
+    --app-secondary-strong: #F8F9FA;
+    --app-secondary-soft: rgba(248, 249, 250, 0.22);
+    --app-positive: #F8F9FA;
+    --app-warning: #F6B6BB;
+    --app-nav-bg: #36454F;
+    --app-nav-active: #F6B6BB;
+    --app-progress: #E63946;
+    --app-shadow: none;
+}
+
+html[data-color-theme='premium'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F3F4F6;
+    --app-surface-strong: #E6E9ED;
+    --app-input-bg: #FFFFFF;
+    --app-text: #1D3557;
+    --app-text-secondary: #3F526E;
+    --app-text-muted: #5A6A81;
+    --app-border: rgba(29, 53, 87, 0.12);
+    --app-border-strong: rgba(29, 53, 87, 0.22);
+    --app-primary: #C9A84C;
+    --app-primary-text: #192D4A;
+    --app-primary-hover: #B1984E;
+    --app-primary-strong: #836D31;
+    --app-primary-soft: rgba(201, 168, 76, 0.14);
+    --app-secondary: #D4C5B2;
+    --app-secondary-strong: #756C62;
+    --app-secondary-soft: rgba(212, 197, 178, 0.18);
+    --app-positive: #756C62;
+    --app-warning: #836D31;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #836D31;
+    --app-progress: #C9A84C;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='premium'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #1D3557;
+    --app-surface: #274672;
+    --app-surface-soft: #38547D;
+    --app-surface-strong: #445F85;
+    --app-input-bg: #283F5F;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #EBE6DF;
+    --app-text-muted: #E1D6C9;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #C9A84C;
+    --app-primary-text: #132239;
+    --app-primary-hover: #D1B465;
+    --app-primary-strong: #DAC586;
+    --app-primary-soft: rgba(201, 168, 76, 0.20);
+    --app-secondary: #D4C5B2;
+    --app-secondary-strong: #D4C5B2;
+    --app-secondary-soft: rgba(212, 197, 178, 0.22);
+    --app-positive: #D4C5B2;
+    --app-warning: #DAC586;
+    --app-nav-bg: #274672;
+    --app-nav-active: #DAC586;
+    --app-progress: #C9A84C;
+    --app-shadow: none;
+}
+
+html[data-color-theme='community'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F3F4F6;
+    --app-surface-strong: #E6E9ED;
+    --app-input-bg: #FFFFFF;
+    --app-text: #1D3557;
+    --app-text-secondary: #475261;
+    --app-text-muted: #696969;
+    --app-border: rgba(29, 53, 87, 0.12);
+    --app-border-strong: rgba(29, 53, 87, 0.22);
+    --app-primary: #FF6B35;
+    --app-primary-text: #192D4A;
+    --app-primary-hover: #E47A58;
+    --app-primary-strong: #B54C26;
+    --app-primary-soft: rgba(255, 107, 53, 0.14);
+    --app-secondary: #457B9D;
+    --app-secondary-strong: #427595;
+    --app-secondary-soft: rgba(69, 123, 157, 0.18);
+    --app-positive: #2D6A4F;
+    --app-warning: #B54C26;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #B54C26;
+    --app-progress: #FF6B35;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='community'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #16354A;
+    --app-surface: #1E4763;
+    --app-surface-soft: #2F556F;
+    --app-surface-strong: #3D6078;
+    --app-input-bg: #213F53;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #E4E5E5;
+    --app-text-muted: #D4D4D4;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #FF6B35;
+    --app-primary-text: #0E2230;
+    --app-primary-hover: #FF8051;
+    --app-primary-strong: #FFB195;
+    --app-primary-soft: rgba(255, 107, 53, 0.20);
+    --app-secondary: #88BDBC;
+    --app-secondary-strong: #A6CECD;
+    --app-secondary-soft: rgba(136, 189, 188, 0.22);
+    --app-positive: #B3CABF;
+    --app-warning: #FFB195;
+    --app-nav-bg: #1E4763;
+    --app-nav-active: #FFB195;
+    --app-progress: #FF6B35;
+    --app-shadow: none;
+}
+
+html[data-color-theme='cardio'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F4F5F5;
+    --app-surface-strong: #E9EBEC;
+    --app-input-bg: #FFFFFF;
+    --app-text: #36454F;
+    --app-text-secondary: #4E5962;
+    --app-text-muted: #626971;
+    --app-border: rgba(54, 69, 79, 0.12);
+    --app-border-strong: rgba(54, 69, 79, 0.22);
+    --app-primary: #457B9D;
+    --app-primary-text: #FFFFFF;
+    --app-primary-hover: #437392;
+    --app-primary-strong: #427595;
+    --app-primary-soft: rgba(69, 123, 157, 0.14);
+    --app-secondary: #88BDBC;
+    --app-secondary-strong: #527171;
+    --app-secondary-soft: rgba(136, 189, 188, 0.18);
+    --app-positive: #527171;
+    --app-warning: #427595;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #427595;
+    --app-progress: #457B9D;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='cardio'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #2A353D;
+    --app-surface: #36454F;
+    --app-surface-soft: #46535D;
+    --app-surface-strong: #515E67;
+    --app-input-bg: #343F46;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #E4E6E8;
+    --app-text-muted: #D4D6D9;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #88BDBC;
+    --app-primary-text: #1B2228;
+    --app-primary-hover: #99C6C5;
+    --app-primary-strong: #A6CECD;
+    --app-primary-soft: rgba(136, 189, 188, 0.20);
+    --app-secondary: #457B9D;
+    --app-secondary-strong: #B1C8D6;
+    --app-secondary-soft: rgba(69, 123, 157, 0.22);
+    --app-positive: #B1C8D6;
+    --app-warning: #A6CECD;
+    --app-nav-bg: #36454F;
+    --app-nav-active: #A6CECD;
+    --app-progress: #88BDBC;
+    --app-shadow: none;
+}
+
+html[data-color-theme='cycling'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F2F5F7;
+    --app-surface-strong: #E6EBEE;
+    --app-input-bg: #FFFFFF;
+    --app-text: #1B4965;
+    --app-text-secondary: #385C72;
+    --app-text-muted: #506B7C;
+    --app-border: rgba(27, 73, 101, 0.12);
+    --app-border-strong: rgba(27, 73, 101, 0.22);
+    --app-primary: #FF6B35;
+    --app-primary-text: #143549;
+    --app-primary-hover: #E47D59;
+    --app-primary-strong: #B54C26;
+    --app-primary-soft: rgba(255, 107, 53, 0.14);
+    --app-secondary: #1B4965;
+    --app-secondary-strong: #1B4965;
+    --app-secondary-soft: rgba(27, 73, 101, 0.18);
+    --app-positive: #1B4965;
+    --app-warning: #B54C26;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #B54C26;
+    --app-progress: #FF6B35;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='cycling'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #123246;
+    --app-surface: #1B4965;
+    --app-surface-soft: #2D5771;
+    --app-surface-strong: #3A627A;
+    --app-input-bg: #1E3C4F;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #DAEAEA;
+    --app-text-muted: #C1DDDC;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #FF6B35;
+    --app-primary-text: #0C212E;
+    --app-primary-hover: #FF8051;
+    --app-primary-strong: #FFB69C;
+    --app-primary-soft: rgba(255, 107, 53, 0.20);
+    --app-secondary: #88BDBC;
+    --app-secondary-strong: #A6CECD;
+    --app-secondary-soft: rgba(136, 189, 188, 0.22);
+    --app-positive: #A6CECD;
+    --app-warning: #FFB69C;
+    --app-nav-bg: #1B4965;
+    --app-nav-active: #FFB69C;
+    --app-progress: #FF6B35;
+    --app-shadow: none;
+}
+
+html[data-color-theme='wellness'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #FFF8E7;
+    --app-surface: #FFFDF6;
+    --app-surface-soft: #F5F2EB;
+    --app-surface-strong: #EBE8DF;
+    --app-input-bg: #FFFDF6;
+    --app-text: #4A3B29;
+    --app-text-secondary: #63513B;
+    --app-text-muted: #776349;
+    --app-border: rgba(74, 59, 41, 0.12);
+    --app-border-strong: rgba(74, 59, 41, 0.22);
+    --app-primary: #9DB5A0;
+    --app-primary-text: #3F3223;
+    --app-primary-hover: #91A48F;
+    --app-primary-strong: #617063;
+    --app-primary-soft: rgba(157, 181, 160, 0.14);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #716775;
+    --app-secondary-soft: rgba(216, 196, 224, 0.18);
+    --app-positive: #716775;
+    --app-warning: #836842;
+    --app-nav-bg: #FFFDF6;
+    --app-nav-active: #617063;
+    --app-progress: #9DB5A0;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='wellness'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #3E3325;
+    --app-surface: #4C3F2E;
+    --app-surface-soft: #5A4E3D;
+    --app-surface-strong: #655948;
+    --app-input-bg: #483D2F;
+    --app-text: #FFF8E7;
+    --app-text-secondary: #F3E3C9;
+    --app-text-muted: #E9D1B1;
+    --app-border: rgba(255, 248, 231, 0.16);
+    --app-border-strong: rgba(255, 248, 231, 0.26);
+    --app-primary: #9DB5A0;
+    --app-primary-text: #282118;
+    --app-primary-hover: #ABBFAD;
+    --app-primary-strong: #B6C8B8;
+    --app-primary-soft: rgba(157, 181, 160, 0.20);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #D8C4E0;
+    --app-secondary-soft: rgba(216, 196, 224, 0.22);
+    --app-positive: #D8C4E0;
+    --app-warning: #DFBD8F;
+    --app-nav-bg: #4C3F2E;
+    --app-nav-active: #B6C8B8;
+    --app-progress: #9DB5A0;
+    --app-shadow: none;
+}
+
+html[data-color-theme='recovery'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F4F5F5;
+    --app-surface-strong: #E9EBEC;
+    --app-input-bg: #FFFFFF;
+    --app-text: #36454F;
+    --app-text-secondary: #4E5962;
+    --app-text-muted: #626971;
+    --app-border: rgba(54, 69, 79, 0.12);
+    --app-border-strong: rgba(54, 69, 79, 0.22);
+    --app-primary: #88BDBC;
+    --app-primary-text: #2E3B43;
+    --app-primary-hover: #7DACAD;
+    --app-primary-strong: #527171;
+    --app-primary-soft: rgba(136, 189, 188, 0.14);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #776C7B;
+    --app-secondary-soft: rgba(216, 196, 224, 0.18);
+    --app-positive: #776C7B;
+    --app-warning: #527171;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #527171;
+    --app-progress: #88BDBC;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='recovery'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #2E353C;
+    --app-surface: #3C444C;
+    --app-surface-soft: #4B525A;
+    --app-surface-strong: #565D64;
+    --app-input-bg: #383F46;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #E4E5E5;
+    --app-text-muted: #D4D4D4;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #88BDBC;
+    --app-primary-text: #1E2227;
+    --app-primary-hover: #99C6C5;
+    --app-primary-strong: #A6CECD;
+    --app-primary-soft: rgba(136, 189, 188, 0.20);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #D8C4E0;
+    --app-secondary-soft: rgba(216, 196, 224, 0.22);
+    --app-positive: #D8C4E0;
+    --app-warning: #A6CECD;
+    --app-nav-bg: #3C444C;
+    --app-nav-active: #A6CECD;
+    --app-progress: #88BDBC;
+    --app-shadow: none;
+}
+
+html[data-color-theme='studio'][data-theme='light'] {
+    color-scheme: light;
+    --app-bg: #F8F9FA;
+    --app-surface: #FFFFFF;
+    --app-surface-soft: #F6F4F5;
+    --app-surface-strong: #EDE9EA;
+    --app-input-bg: #FFFFFF;
+    --app-text: #5A3B42;
+    --app-text-secondary: #695257;
+    --app-text-muted: #766468;
+    --app-border: rgba(90, 59, 66, 0.12);
+    --app-border-strong: rgba(90, 59, 66, 0.22);
+    --app-primary: #C9858F;
+    --app-primary-text: #3E282D;
+    --app-primary-hover: #C08890;
+    --app-primary-strong: #8F5F66;
+    --app-primary-soft: rgba(201, 133, 143, 0.14);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #776C7B;
+    --app-secondary-soft: rgba(216, 196, 224, 0.18);
+    --app-positive: #776C7B;
+    --app-warning: #8C6359;
+    --app-nav-bg: #FFFFFF;
+    --app-nav-active: #8F5F66;
+    --app-progress: #C9858F;
+    --app-shadow: var(--shadow-soft);
+}
+
+html[data-color-theme='studio'][data-theme='dark'] {
+    color-scheme: dark;
+    --app-bg: #3A2A2E;
+    --app-surface: #4E393E;
+    --app-surface-soft: #5C484D;
+    --app-surface-strong: #665458;
+    --app-input-bg: #443438;
+    --app-text: #F8F9FA;
+    --app-text-secondary: #E9DFED;
+    --app-text-muted: #DCCAE3;
+    --app-border: rgba(248, 249, 250, 0.16);
+    --app-border-strong: rgba(248, 249, 250, 0.26);
+    --app-primary: #FFB4A2;
+    --app-primary-text: #261B1E;
+    --app-primary-hover: #FFBFAF;
+    --app-primary-strong: #FFB4A2;
+    --app-primary-soft: rgba(255, 180, 162, 0.20);
+    --app-secondary: #D8C4E0;
+    --app-secondary-strong: #D8C4E0;
+    --app-secondary-soft: rgba(216, 196, 224, 0.22);
+    --app-positive: #D8C4E0;
+    --app-warning: #FFB4A2;
+    --app-nav-bg: #4E393E;
+    --app-nav-active: #FFB4A2;
+    --app-progress: #FFB4A2;
+    --app-shadow: none;
+}
+
+/* ==========================================================================
+   TEMA — semantik degiskenler
+   Layout etkileyen hicbir deger temaya bagli DEGILDIR (shift olmaz).
+   ========================================================================== */
+
+@layer base {
+    /* ------------------------------------------------------------------
+       ALIAS KATMANI
+       Bilesenler eskiden beri --bg / --surface / --accent gibi kisa adlari
+       kullanir. Bu adlar KORUNUR ve --app-* tokenlarina baglanir; boylece
+       tek bir tema kaynagi olur ve hicbir bilesen degistirilmez.
+       ------------------------------------------------------------------ */
+    :root {
+        --bg: var(--app-bg);
+        --bg-sunken: var(--app-input-bg);
+        --surface: var(--app-surface);
+        --surface-2: var(--app-surface-soft);
+        --surface-3: var(--app-surface-strong);
+
+        --text: var(--app-text);
+        --text-soft: var(--app-text-secondary);
+        --text-faint: var(--app-text-muted);
+
+        --line: var(--app-border);
+        --line-2: var(--app-border-strong);
+
+        --accent: var(--app-primary);
+        --accent-hover: var(--app-primary-hover);
+        --accent-strong: var(--app-primary-strong);
+        --accent-wash: var(--app-primary-soft);
+        --on-accent: var(--app-primary-text);
+
+        --second: var(--app-secondary);
+        --second-strong: var(--app-secondary-strong);
+        --second-wash: var(--app-secondary-soft);
+
+        --shadow-card: var(--app-shadow);
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        font-size: 15px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Basliklar: yumusak, minimal uppercase, rahat satir yuksekligi. */
+    h1, h2, h3, h4 {
+        font-weight: 600;
+        line-height: 1.25;
+        letter-spacing: -0.011em;
+        margin: 0;
+    }
+
+    p, dl, dd, figure { margin: 0; }
+    ul, ol { margin: 0; padding: 0; list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+
+    :focus-visible {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
+        border-radius: 8px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* ==========================================================================
+   COMPONENTS — tekrar eden gorsel primitifler
+   Tailwind utility'leri PHP icinde class corbasina donmesin diye
+   sik tekrar eden desenler burada isimlendirilir.
+   ========================================================================== */
+
+@layer components {
+
+    /* --- Uygulama kabugu ------------------------------------------------ */
+
+    .app-shell {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        background-color: var(--bg);
+    }
+
+    /* Icerik gutter'i: telefon icinde ikinci bir cerceve YOK. */
+    .app-container {
+        width: 100%;
+        max-width: 640px;
+        margin-inline: auto;
+        padding-inline: calc(14px + env(safe-area-inset-left, 0px))
+                        calc(14px + env(safe-area-inset-right, 0px));
+    }
+
+    @media (min-width: 380px) {
+        .app-container { padding-inline: calc(16px + env(safe-area-inset-left, 0px))
+                                          calc(16px + env(safe-area-inset-right, 0px)); }
+    }
+
+    @media (min-width: 420px) {
+        .app-container { padding-inline: calc(18px + env(safe-area-inset-left, 0px))
+                                          calc(18px + env(safe-area-inset-right, 0px)); }
+    }
+
+    .app-main { flex: 1; padding-block: 8px 32px; }
+    .app-main--tabbed { padding-bottom: calc(var(--spacing-tab) + env(safe-area-inset-bottom, 0px) + 28px); }
+
+    .app-page { display: flex; flex-direction: column; gap: 24px; }
+
+    /* --- Ana app header (native chrome) --------------------------------- */
+
+    .app-topbar {
+        padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+        padding-bottom: 6px;
+    }
+
+    .app-topbar__row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+    }
+
+    .app-brand {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+    }
+
+    .app-brand__dot {
+        width: 26px;
+        height: 26px;
+        flex: none;
+        border-radius: 9px;
+        background-color: var(--accent);
+        color: var(--on-accent);
+        display: grid;
+        place-items: center;
+    }
+
+    .app-brand__dot svg { width: 15px; height: 15px; }
+
+    /* --- Page header ---------------------------------------------------- */
+
+    .app-pagehead {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+        padding-top: 14px;
+        padding-bottom: 2px;
+    }
+
+    .app-pagehead__title {
+        flex: 1;
+        min-width: 0;
+        font-size: 1.375rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        overflow-wrap: anywhere;
+    }
+
+    .app-greeting { display: grid; gap: 2px; min-width: 0; }
+
+    .app-greeting__hello {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.022em;
+        overflow-wrap: anywhere;
+    }
+
+    .app-greeting__date { font-size: 0.8125rem; color: var(--text-faint); }
+
+    /* --- Yuzeyler ------------------------------------------------------- */
+
+    .app-card {
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        padding: 18px;
+    }
+
+    .app-card--flush { padding: 0; overflow: hidden; }
+    .app-card--sand { background-color: var(--surface-2); }
+    .app-card--quiet { box-shadow: none; background-color: transparent; }
+
+    .app-section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .app-section__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .app-section__title {
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+        min-width: 0;
+    }
+
+    .app-section__link {
+        flex: none;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--accent-strong);
+    }
+
+    .app-divide > * + * { border-top: 1px solid var(--line); }
+
+    /* --- Butonlar ------------------------------------------------------- */
+
+    .app-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding-inline: 18px;
+        border-radius: var(--radius-control);
+        border: 1px solid transparent;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        letter-spacing: -0.006em;
+        cursor: pointer;
+        transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    .app-btn svg { width: 18px; height: 18px; flex: none; }
+
+    .app-btn--primary { background-color: var(--accent); color: var(--on-accent); }
+    .app-btn--primary:hover { background-color: var(--accent-hover); color: var(--on-accent); }
+
+    .app-btn--soft { background-color: var(--surface-2); color: var(--text); border-color: var(--line); }
+    .app-btn--soft:hover { background-color: var(--surface-3); }
+
+    .app-btn--ghost { background-color: transparent; color: var(--text); border-color: var(--line-2); }
+    .app-btn--ghost:hover { background-color: var(--surface-2); }
+
+    .app-btn--sm { min-height: 38px; padding-inline: 13px; font-size: 0.8125rem; }
+    .app-btn--block { width: 100%; }
+    .app-btn:disabled { opacity: 0.5; cursor: default; }
+
+    /* Ikon butonu: 44px dokunma hedefi korunur. */
+    .app-iconbtn {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+        transition: background-color 200ms ease;
+    }
+
+    .app-iconbtn:hover { background-color: var(--surface-2); }
+    .app-iconbtn svg { width: 19px; height: 19px; }
+    .app-iconbtn--plain { background-color: transparent; border-color: transparent; }
+    .app-iconbtn--accent { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+    /* --- Rozetler ------------------------------------------------------- */
+
+    .app-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--surface-2);
+        color: var(--text);
+        font-size: var(--text-2xs);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .app-badge--mint { background-color: var(--accent-wash); color: var(--accent-strong); }
+    .app-badge--lilac { background-color: var(--second-wash); color: var(--second-strong); }
+    .app-badge--outline { background-color: transparent; border: 1px solid var(--line-2); color: var(--text-soft); }
+
+    /* --- Formlar -------------------------------------------------------- */
+
+    .app-field { display: grid; gap: 6px; min-width: 0; }
+
+    .app-label { font-size: 0.8125rem; font-weight: 500; color: var(--text-soft); }
+
+    .app-input {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--line-2);
+        background-color: var(--surface);
+        color: var(--text);
+        font-size: 1rem;
+        appearance: none;
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    .app-input:focus {
+        outline: none;
+        border-color: var(--accent-strong);
+        box-shadow: 0 0 0 3px var(--accent-wash);
+    }
+
+    .app-input::placeholder { color: var(--text-faint); }
+
+    textarea.app-input { min-height: 104px; line-height: 1.6; resize: vertical; }
+
+    select.app-input {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237C5637' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 38px;
+    }
+
+    [data-theme='dark'] select.app-input {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F1DFCF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    }
+
+    .app-help { font-size: 0.8125rem; color: var(--text-faint); }
+    .app-error { font-size: 0.8125rem; font-weight: 500; color: var(--second-strong); }
+
+    .app-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        font-size: 0.9375rem;
+        cursor: pointer;
+    }
+
+    .app-check input {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        accent-color: var(--accent-strong);
+        cursor: pointer;
+    }
+
+    /* --- Listeler ------------------------------------------------------- */
+
+    .app-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-height: 56px;
+        padding: 13px 16px;
+        min-width: 0;
+        transition: background-color 200ms ease;
+    }
+
+    .app-row--link { cursor: pointer; }
+    .app-row--link:hover { background-color: var(--surface-2); }
+    .app-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .app-row__title { font-weight: 500; overflow-wrap: anywhere; }
+    .app-row__meta { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+
+    .app-row__icon {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        flex: none;
+        border-radius: 11px;
+        background-color: var(--surface-2);
+        color: var(--text-soft);
+    }
+
+    .app-row__icon svg { width: 18px; height: 18px; }
+    .app-row__icon--mint { background-color: var(--accent-wash); color: var(--accent-strong); }
+    .app-row__icon--lilac { background-color: var(--second-wash); color: var(--second-strong); }
+
+    .app-chevron { flex: none; color: var(--text-faint); }
+    .app-chevron svg { width: 18px; height: 18px; }
+
+    /* --- Avatar --------------------------------------------------------- */
+
+    .app-avatar {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 14px;
+        background-color: var(--second-wash);
+        color: var(--second-strong);
+        font-weight: 600;
+        font-size: 0.9375rem;
+    }
+
+    .app-avatar--lg { width: 62px; height: 62px; border-radius: 20px; font-size: 1.25rem; }
+
+    /* --- Metrikler ------------------------------------------------------ */
+
+    .app-metric { display: grid; gap: 3px; min-width: 0; }
+
+    .app-metric__value {
+        font-size: 1.75rem;
+        font-weight: 600;
+        letter-spacing: -0.028em;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .app-metric__label { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+
+    .app-statgrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        gap: 1px;
+        background-color: var(--line);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+        border: 1px solid var(--line);
+    }
+
+    .app-statgrid > * { background-color: var(--surface); padding: 14px 16px; }
+
+    /* --- Ilerleme ------------------------------------------------------- */
+
+    .app-progress {
+        height: 8px;
+        border-radius: 999px;
+        background-color: var(--surface-3);
+        overflow: hidden;
+    }
+
+    .app-progress__bar {
+        height: 100%;
+        border-radius: 999px;
+        background-color: var(--accent);
+        transition: width 300ms ease;
+    }
+
+    .app-progress__bar--over { background-color: var(--second); }
+
+    /* --- Tab bar -------------------------------------------------------- */
+
+    .app-tabbar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 30;
+        background-color: var(--surface);
+        border-top: 1px solid var(--line);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .app-tabbar__inner {
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        max-width: 640px;
+        margin-inline: auto;
+        height: var(--spacing-tab);
+        padding-inline: 4px;
+    }
+
+    .app-tab {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-width: 0;
+        padding: 6px 2px;
+        background: transparent;
+        border: 0;
+        color: var(--text-faint);
+        font-size: var(--text-2xs);
+        font-weight: 500;
+        cursor: pointer;
+        transition: color 200ms ease;
+    }
+
+    .app-tab svg { width: 22px; height: 22px; }
+    .app-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .app-tab:hover { color: var(--text-soft); }
+    .app-tab.is-active { color: var(--accent-strong); }
+
+    .app-tab__icon {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 28px;
+        border-radius: 999px;
+        transition: background-color 200ms ease;
+    }
+
+    .app-tab.is-active .app-tab__icon { background-color: var(--accent-wash); }
+
+    /* --- Bildirimler ---------------------------------------------------- */
+
+    .app-note {
+        display: flex;
+        gap: 11px;
+        padding: 13px 15px;
+        border-radius: var(--radius-control);
+        background-color: var(--second-wash);
+        color: var(--text);
+        font-size: 0.875rem;
+    }
+
+    .app-note--ok { background-color: var(--accent-wash); }
+
+    .app-empty {
+        display: grid;
+        gap: 8px;
+        justify-items: start;
+        padding: 22px 18px;
+        border: 1px dashed var(--line-2);
+        border-radius: var(--radius-card);
+        color: var(--text-faint);
+        font-size: 0.875rem;
+    }
+
+    .app-empty__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        background-color: var(--surface-2);
+        color: var(--text-faint);
+    }
+
+    /* --- Tablo ---------------------------------------------------------- */
+
+    .app-tablewrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+    }
+
+    .app-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; white-space: nowrap; }
+
+    .app-table th,
+    .app-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+
+    .app-table thead th {
+        background-color: var(--surface-2);
+        color: var(--text-soft);
+        font-size: var(--text-2xs);
+        font-weight: 600;
+    }
+
+    .app-table tbody tr:last-child td { border-bottom: 0; }
+    .app-table tbody tr:hover { background-color: var(--surface-2); }
+    .app-table a { color: var(--accent-strong); font-weight: 500; }
+
+    /* --- Tanim listesi -------------------------------------------------- */
+
+    .app-deflist { display: grid; }
+
+    .app-deflist__row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 12px;
+        border-bottom: 1px solid var(--line);
+        min-width: 0;
+    }
+
+    .app-deflist__row:last-child { border-bottom: 0; }
+    .app-deflist dt { flex: none; font-size: 0.875rem; color: var(--text-faint); }
+    .app-deflist dd { text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+
+    /* --- Segment kontrolu ----------------------------------------------- */
+
+    .app-segment {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 14px;
+        background-color: var(--surface-2);
+    }
+
+    .app-segment__item {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 38px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-soft);
+        cursor: pointer;
+        transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .app-segment__item.is-active {
+        background-color: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-soft);
+    }
+
+    /* --- Tema secici ----------------------------------------------------
+       Geometri mevcut sistemden gelir (radius/spacing degismedi); yalnizca
+       secim durumu ve kucuk renk onizlemeleri eklenmistir.
+       Radyo input'u gorsel olarak gizlenir ama odaklanabilir kalir, boylece
+       klavye ve ekran okuyucu davranisi native radiogroup ile ayni olur.
+       -------------------------------------------------------------------- */
+
+    .app-choice__input {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    /* Mod: 3'lu segment. Label yalnizca sarmalayicidir, gorsel yuzey
+       .app-segment__face'tir; boylece legacy .app-segment__item bozulmaz. */
+    .app-segment__opt { flex: 1; display: flex; position: relative; }
+
+    .app-segment__face {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding-inline: 10px;
+        border-radius: 10px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-soft);
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .app-segment__face svg { width: 16px; height: 16px; flex: none; }
+
+    .app-choice__input:checked + .app-segment__face {
+        background-color: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow-soft);
+    }
+
+    .app-choice__input:focus-visible + .app-segment__face {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: 2px;
+    }
+
+    /* Renk temasi: kompakt satir + 4 kucuk onizleme noktasi. */
+    .app-theme { display: block; }
+
+    .app-theme__face {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 10px 16px;
+        cursor: pointer;
+        user-select: none;
+        transition: background-color 200ms ease;
+    }
+
+    .app-theme__face:hover { background-color: var(--surface-2); }
+
+    .app-theme__dots { display: flex; gap: 4px; flex: none; }
+
+    .app-theme__dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        box-shadow: inset 0 0 0 1px var(--line-2);
+    }
+
+    .app-theme__label { flex: 1; font-size: 0.9375rem; font-weight: 500; }
+
+    .app-theme__check {
+        display: flex;
+        flex: none;
+        color: var(--accent-strong);
+        opacity: 0;
+    }
+
+    .app-theme__check svg { width: 18px; height: 18px; }
+
+    .app-choice__input:checked + .app-theme__face { background-color: var(--accent-wash); }
+    .app-choice__input:checked + .app-theme__face .app-theme__label { font-weight: 600; }
+    .app-choice__input:checked + .app-theme__face .app-theme__check { opacity: 1; }
+
+    .app-choice__input:focus-visible + .app-theme__face {
+        outline: 2px solid var(--accent-strong);
+        outline-offset: -2px;
+    }
+
+    /* Onizleme noktalari: her preset yalnizca KENDI dort rengini gosterir. */
+    .app-swatch--performance-1 { background-color: #1A1A2E; }
+    .app-swatch--performance-2 { background-color: #E63946; }
+    .app-swatch--performance-3 { background-color: #36454F; }
+    .app-swatch--performance-4 { background-color: #F8F9FA; }
+    .app-swatch--premium-1 { background-color: #1D3557; }
+    .app-swatch--premium-2 { background-color: #C9A84C; }
+    .app-swatch--premium-3 { background-color: #D4C5B2; }
+    .app-swatch--premium-4 { background-color: #F8F9FA; }
+    .app-swatch--community-1 { background-color: #457B9D; }
+    .app-swatch--community-2 { background-color: #FF6B35; }
+    .app-swatch--community-3 { background-color: #2D6A4F; }
+    .app-swatch--community-4 { background-color: #F8F9FA; }
+    .app-swatch--cardio-1 { background-color: #457B9D; }
+    .app-swatch--cardio-2 { background-color: #88BDBC; }
+    .app-swatch--cardio-3 { background-color: #6C757D; }
+    .app-swatch--cardio-4 { background-color: #F8F9FA; }
+    .app-swatch--cycling-1 { background-color: #1B4965; }
+    .app-swatch--cycling-2 { background-color: #FF6B35; }
+    .app-swatch--cycling-3 { background-color: #88BDBC; }
+    .app-swatch--cycling-4 { background-color: #F8F9FA; }
+    .app-swatch--wellness-1 { background-color: #9DB5A0; }
+    .app-swatch--wellness-2 { background-color: #D8C4E0; }
+    .app-swatch--wellness-3 { background-color: #D4A76A; }
+    .app-swatch--wellness-4 { background-color: #FFF8E7; }
+    .app-swatch--recovery-1 { background-color: #88BDBC; }
+    .app-swatch--recovery-2 { background-color: #D8C4E0; }
+    .app-swatch--recovery-3 { background-color: #6C757D; }
+    .app-swatch--recovery-4 { background-color: #F8F9FA; }
+    .app-swatch--studio-1 { background-color: #C9858F; }
+    .app-swatch--studio-2 { background-color: #D8C4E0; }
+    .app-swatch--studio-3 { background-color: #FFB4A2; }
+    .app-swatch--studio-4 { background-color: #C9A84C; }
+
+    /* --- Sheet ---------------------------------------------------------- */
+
+    .app-sheet { position: fixed; inset: 0; z-index: 60; }
+    .app-sheet__scrim { position: absolute; inset: 0; background-color: rgb(0 0 0 / 0.5); }
+
+    .app-sheet__panel {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: grid;
+        gap: 14px;
+        width: 100%;
+        max-width: 640px;
+        margin-inline: auto;
+        padding: 10px 18px calc(env(safe-area-inset-bottom, 0px) + 20px);
+        background-color: var(--surface);
+        border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+    }
+
+    .app-sheet__grip {
+        width: 38px;
+        height: 4px;
+        margin-inline: auto;
+        border-radius: 999px;
+        background-color: var(--surface-3);
+    }
+}
+
+/* ==========================================================================
+   YARDIMCILAR
+   ========================================================================== */
+
+@layer utilities {
+    .app-num { font-variant-numeric: tabular-nums; }
+    .app-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .app-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+/* Tema anahtarindaki ikonlardan yalniz biri gorunur. */
+@layer components {
+    [data-theme-icon='dark'] { display: none; }
+    [data-theme='dark'] [data-theme-icon='dark'] { display: block; }
+    [data-theme='dark'] [data-theme-icon='light'] { display: none; }
+}
+
+/* Ortak yardimci sinif: helper'lardan gelen isaretlemeler icin. */
+@layer components {
+    .delta {
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--text-faint);
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Kredi hareketi: yon isareti + palet tonu, banka uygulamasi hissi yok. */
+    .credit-amount { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .credit-amount--in { color: var(--accent-strong); }
+    .credit-amount--out { color: var(--second-strong); }
+
+    /* Cok satirli serbest metin (nl2br sonrasi). */
+    .app-prose { line-height: 1.7; overflow-wrap: anywhere; }
+}
+
+/* ==========================================================================
+   VIEW SINIF HARITASI
+   --------------------------------------------------------------------------
+   Mevcut view'lar uzun sure once olusmus semantik sinif adlari kullaniyor
+   (.page, .card, .field, .list ...). Bu adlar KORUNUR ama tamami YENI
+   tasarim sistemine gore yeniden tanimlanir. Eski stylesheet yoktur;
+   tek aktif tasarim sistemi budur.
+   ========================================================================== */
+
+@layer components {
+
+    /* --- Sayfa iskeleti -------------------------------------------------- */
+
+    .page { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    .stack { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .row-between {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+    .toolbar form { margin: 0; }
+
+    /* --- Bolum ----------------------------------------------------------- */
+
+    .section { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+    .section__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .section__title {
+        flex: 1;
+        min-width: 0;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.012em;
+    }
+
+    .section__link {
+        flex: none;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: var(--accent-strong);
+    }
+
+    /* --- Yuzey ----------------------------------------------------------- */
+
+    .card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+        padding: 18px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+    }
+
+    .card__title { font-size: 1rem; font-weight: 600; letter-spacing: -0.012em; }
+
+    .card--empty {
+        align-items: flex-start;
+        gap: 10px;
+        background-color: transparent;
+        border-style: dashed;
+        box-shadow: none;
+        color: var(--text-faint);
+        font-size: 0.875rem;
+    }
+
+    .empty__icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+        background-color: var(--surface-2);
+        color: var(--text-faint);
+    }
+
+    .empty__icon svg { width: 18px; height: 18px; }
+
+    /* --- Bildirimler ------------------------------------------------------ */
+
+    .alert {
+        display: flex;
+        gap: 10px;
+        padding: 13px 15px;
+        border-radius: var(--radius-control);
+        background-color: var(--second-wash);
+        color: var(--text);
+        font-size: 0.875rem;
+    }
+
+    .alert--success { background-color: var(--accent-wash); }
+
+    /* --- Butonlar --------------------------------------------------------- */
+
+    button,
+    .button-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 46px;
+        padding-inline: 18px;
+        border-radius: var(--radius-control);
+        border: 1px solid transparent;
+        background-color: var(--accent);
+        color: var(--on-accent);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    }
+
+    button:hover,
+    .button-link:hover { background-color: var(--accent-hover); color: var(--on-accent); }
+    [data-theme='dark'] button:hover,
+    button:disabled { opacity: 0.5; cursor: default; }
+
+    .button-link--ghost {
+        background-color: transparent;
+        border-color: var(--line-2);
+        color: var(--text);
+    }
+
+    .button-link--ghost:hover { background-color: var(--surface-2); color: var(--text); }
+
+    .button--small { min-height: 38px; padding-inline: 13px; font-size: 0.8125rem; }
+
+    .icon-button,
+    .header-back,
+    .header-action {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        min-height: 40px;
+        flex: none;
+        padding: 0;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--line);
+        background-color: var(--surface);
+        color: var(--text);
+    }
+
+    .icon-button:hover,
+    .header-back:hover { background-color: var(--surface-2); color: var(--text); }
+    .header-action { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+    .icon-button.is-disabled { opacity: 0.4; pointer-events: none; }
+
+    /* --- Formlar ---------------------------------------------------------- */
+
+    .form { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+    .field { display: grid; gap: 6px; min-width: 0; }
+    .field__label { font-size: 0.8125rem; font-weight: 500; color: var(--text-soft); }
+    .field__hint { font-size: 0.8125rem; color: var(--text-faint); }
+    .field__error { font-size: 0.8125rem; font-weight: 500; color: var(--second-strong); }
+
+    input[type='text'],
+    input[type='email'],
+    input[type='tel'],
+    input[type='password'],
+    input[type='number'],
+    input[type='date'],
+    input[type='time'],
+    input[type='search'],
+    select,
+    textarea {
+        width: 100%;
+        min-height: 46px;
+        padding: 11px 14px;
+        border-radius: var(--radius-control);
+        border: 1px solid var(--line-2);
+        background-color: var(--surface);
+        color: var(--text);
+        font-size: 1rem;
+        appearance: none;
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+    }
+
+    textarea { min-height: 104px; line-height: 1.6; resize: vertical; }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--accent-strong);
+        box-shadow: 0 0 0 3px var(--accent-wash);
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--text-faint); }
+
+    input[type='checkbox'], input[type='radio'] {
+        width: 20px;
+        height: 20px;
+        min-height: 20px;
+        accent-color: var(--accent-strong);
+    }
+
+    .checkbox-row {
+        display: flex !important;
+        align-items: center;
+        gap: 10px !important;
+        min-height: 44px;
+        font-size: 0.9375rem;
+    }
+
+    .filters {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+    }
+
+    .filters__row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .filters button { justify-self: start; }
+
+    /* --- Listeler ---------------------------------------------------------- */
+
+    .list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+
+    .list__item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        min-width: 0;
+        min-height: 56px;
+        padding: 13px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        transition: background-color 200ms ease;
+    }
+
+    a.list__item:hover { background-color: var(--surface-2); }
+    .list__item--plain { background-color: transparent; border: 0; padding-inline: 0; min-height: 0; }
+    .list__item--stacked { align-items: flex-start; flex-wrap: wrap; }
+    .list__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .list__title { font-weight: 500; overflow-wrap: anywhere; }
+    .list__meta { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+
+    .list__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        width: 100%;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+    }
+
+    .avatar,
+    .profile-lettermark {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        flex: none;
+        border-radius: 14px;
+        background-color: var(--second-wash);
+        color: var(--second-strong);
+        font-weight: 600;
+        font-size: 0.9375rem;
+    }
+
+    /* --- Metrikler ---------------------------------------------------------- */
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1px;
+        background-color: var(--line);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        overflow: hidden;
+    }
+
+    .stats--three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .stat {
+        display: grid;
+        gap: 3px;
+        padding: 14px 16px;
+        min-width: 0;
+        background-color: var(--surface);
+    }
+
+    .stat__value {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.026em;
+        line-height: 1.15;
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+
+    .stat__label { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+
+    .progress { height: 8px; border-radius: 999px; background-color: var(--surface-3); overflow: hidden; }
+    .progress--thin { height: 5px; }
+    .progress__bar { height: 100%; border-radius: 999px; background-color: var(--accent); }
+    .progress__bar--over { background-color: var(--second); }
+
+    /* --- Tablo ------------------------------------------------------------- */
+
+    .table-scroll {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        background-color: var(--surface);
+    }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; white-space: nowrap; }
+
+    .data-table th,
+    .data-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+
+    .data-table thead th {
+        background-color: var(--surface-2);
+        color: var(--text-soft);
+        font-size: var(--text-2xs);
+        font-weight: 600;
+    }
+
+    .data-table tbody tr:last-child td { border-bottom: 0; }
+    .data-table tbody tr:hover { background-color: var(--surface-2); }
+    .data-table a { color: var(--accent-strong); font-weight: 500; }
+
+    .detail-list { display: grid; min-width: 0; }
+
+    .detail-list__row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 12px;
+        border-bottom: 1px solid var(--line);
+        min-width: 0;
+    }
+
+    .detail-list__row:last-child { border-bottom: 0; }
+    .detail-list dt { flex: none; font-size: 0.875rem; color: var(--text-faint); }
+    .detail-list dd { text-align: right; font-weight: 500; overflow-wrap: anywhere; }
+
+    /* --- Dersler ------------------------------------------------------------ */
+
+    .lesson-card {
+        display: grid;
+        gap: 8px;
+        padding: 15px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        min-width: 0;
+    }
+
+    a.lesson-card:hover { background-color: var(--surface-2); }
+    .lesson-card__head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .lesson-card__title { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+    .lesson-card__meta { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+    .lesson-card__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .capacity { font-size: 0.8125rem; color: var(--text-faint); font-variant-numeric: tabular-nums; }
+
+    .lesson-history-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        min-width: 0;
+    }
+
+    .lesson-history-row__date {
+        flex: none;
+        width: 66px;
+        font-size: 0.8125rem;
+        color: var(--text-faint);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .lesson-history-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .lesson-history-row__title { font-weight: 500; overflow-wrap: anywhere; }
+    .lesson-history-row__meta { font-size: 0.8125rem; color: var(--text-faint); }
+    .lesson-history-row__side { flex: none; display: grid; justify-items: end; gap: 5px; }
+
+    .participant-form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; width: 100%; padding-top: 10px; }
+    .attendance { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .attendance__btn {
+        min-height: 38px;
+        padding-inline: 13px;
+        font-size: 0.8125rem;
+        background-color: transparent;
+        border-color: var(--line-2);
+        color: var(--text);
+    }
+
+    .attendance__btn:hover { background-color: var(--surface-2); color: var(--text); }
+    .attendance__primary { background-color: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+    /* Terracotta zeminli sarmalayici icindeki buton da koyu metin kullanir. */
+    .attendance__primary .attendance__btn {
+        color: var(--on-accent);
+        border-color: transparent;
+    }
+
+    .attendance__primary .attendance__btn:hover { background-color: var(--accent-hover); color: var(--on-accent); }
+
+    /* --- Takvim -------------------------------------------------------------- */
+
+    .calendar { display: grid; gap: 14px; }
+    .calendar__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .calendar__title { flex: 1; text-align: center; font-size: 1rem; font-weight: 600; }
+    .calendar__weekdays, .calendar__grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+
+    .calendar__weekdays span {
+        text-align: center;
+        padding-bottom: 4px;
+        font-size: var(--text-2xs);
+        color: var(--text-faint);
+    }
+
+    .calendar__cell {
+        display: grid;
+        place-items: center;
+        gap: 3px;
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 5px 2px;
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .calendar__cell:hover { background-color: var(--surface-2); color: var(--text); }
+    .calendar__cell--empty { visibility: hidden; }
+    .calendar__cell.is-today { border-color: var(--accent-strong); }
+
+    .calendar__cell.is-selected {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .calendar__cell.is-selected:hover { background-color: var(--accent); color: var(--on-accent); }
+    .calendar__day { line-height: 1; }
+    .calendar__dot { width: 5px; height: 5px; border-radius: 999px; background-color: var(--second-strong); }
+    .calendar__cell.is-selected .calendar__dot { background-color: var(--on-accent); }
+
+    .agenda { display: flex; flex-direction: column; gap: 8px; }
+
+    .agenda__item {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        min-width: 0;
+    }
+
+    a.agenda__item:hover { background-color: var(--surface-2); }
+    .agenda__item--muted { opacity: 0.6; }
+
+    .agenda__time {
+        flex: none;
+        width: 52px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.35;
+    }
+
+    .agenda__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .agenda__title { font-weight: 500; overflow-wrap: anywhere; }
+    .agenda__meta { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+    .agenda__badges { flex: none; display: grid; justify-items: end; gap: 5px; }
+
+    .daypicker { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .daypicker__label { font-size: var(--text-2xs); color: var(--text-faint); }
+    .daypicker__date { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .daypicker__today { color: var(--accent-strong); }
+
+    /* --- Beslenme ------------------------------------------------------------ */
+
+    .calorie { display: grid; gap: 10px; }
+    .calorie__numbers { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+
+    .calorie__value {
+        font-size: 2.25rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .calorie__label { font-size: 0.875rem; color: var(--text-faint); }
+
+    .macros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .macro { display: grid; gap: 2px; min-width: 0; }
+
+    .macro__value {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.015em;
+    }
+
+    .macro__label { font-size: var(--text-2xs); color: var(--text-faint); }
+
+    .nutrition-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        min-width: 0;
+    }
+
+    a.nutrition-row:hover { background-color: var(--surface-2); }
+    .nutrition-row__date { flex: none; width: 72px; font-size: 0.8125rem; color: var(--text-faint); }
+    .nutrition-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .nutrition-row__calories { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .nutrition-row__meta { font-size: 0.8125rem; color: var(--text-faint); }
+
+    /* --- Olcumler ------------------------------------------------------------- */
+
+    .measure-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 10px; }
+
+    .measure-tile {
+        display: grid;
+        gap: 2px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background-color: var(--surface-2);
+        min-width: 0;
+    }
+
+    .measure-tile__label { font-size: var(--text-2xs); color: var(--text-faint); overflow-wrap: anywhere; }
+
+    .measure-tile__value {
+        font-size: 1.0625rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .measure-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        min-width: 0;
+    }
+
+    a.measure-row:hover { background-color: var(--surface-2); }
+    .measure-row__date { flex: none; width: 72px; font-size: 0.8125rem; color: var(--text-faint); }
+    .measure-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .measure-row__primary { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .measure-row__meta { font-size: 0.8125rem; color: var(--text-faint); }
+
+    /* --- Krediler ------------------------------------------------------------- */
+
+    .credit-card { display: grid; gap: 12px; }
+    .credit-total { display: flex; align-items: baseline; gap: 10px; }
+
+    .credit-total__value {
+        font-size: 2.25rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .credit-total__label { font-size: 0.875rem; color: var(--text-faint); }
+    .credit-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .credit-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        min-width: 0;
+    }
+
+    .credit-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .credit-row__title { font-weight: 500; overflow-wrap: anywhere; }
+    .credit-row__meta { font-size: 0.8125rem; color: var(--text-faint); }
+
+    .package-row {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        padding: 14px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        min-width: 0;
+    }
+
+    .package-row--stacked { align-items: flex-start; }
+
+    .package-row__size {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        flex: none;
+        border-radius: 13px;
+        background-color: var(--second-wash);
+        color: var(--second-strong);
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .package-row__body { flex: 1; min-width: 0; display: grid; gap: 2px; }
+    .package-row__title { font-weight: 500; overflow-wrap: anywhere; }
+    .package-row__meta { font-size: 0.8125rem; color: var(--text-faint); overflow-wrap: anywhere; }
+    .package-row__side { flex: none; display: grid; justify-items: end; gap: 8px; }
+
+    /* --- Program (schedule) ---------------------------------------------------- */
+
+    .schedule { display: grid; gap: 14px; }
+    .schedule__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .schedule__range { flex: 1; display: grid; gap: 1px; justify-items: center; text-align: center; }
+    .schedule__label { font-weight: 600; overflow-wrap: anywhere; }
+    .schedule__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+
+    .schedule__day {
+        display: grid;
+        place-items: center;
+        gap: 2px;
+        min-width: 0;
+        min-height: 58px;
+        padding: 6px 2px;
+        background-color: transparent;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        color: var(--text);
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+
+    .schedule__day:hover { background-color: var(--surface-2); color: var(--text); }
+    .schedule__day.is-today { border-color: var(--accent-strong); }
+
+    .schedule__day.is-selected {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .schedule__day.is-selected:hover { background-color: var(--accent); color: var(--on-accent); }
+    .schedule__day-name { font-size: var(--text-2xs); color: var(--text-faint); }
+    .schedule__day.is-selected .schedule__day-name { color: var(--on-accent); }
+    .schedule__day-num { font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+
+    .schedule__day-count {
+        font-size: var(--text-2xs);
+        font-weight: 600;
+        color: var(--second-strong);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .schedule__day.is-selected .schedule__day-count { color: var(--on-accent); }
+
+    /* --- Sure secici ------------------------------------------------------------ */
+
+    .duration { border: 0; padding: 0; margin: 0; }
+    .duration legend { padding: 0; }
+    .duration__options { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .duration__option {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: 1px solid var(--line-2);
+        border-radius: var(--radius-control);
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 200ms ease, border-color 200ms ease;
+    }
+
+    .duration__option:hover { background-color: var(--surface-2); }
+    .duration__option.is-selected { border-color: var(--accent-strong); background-color: var(--accent-wash); }
+
+    /* --- Notlar ------------------------------------------------------------------ */
+
+    .note-card {
+        display: grid;
+        gap: 8px;
+        padding: 15px 16px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        color: inherit;
+        min-width: 0;
+    }
+
+    a.note-card:hover { background-color: var(--surface-2); }
+    .note-card--pinned { border-color: var(--accent-strong); }
+    .note-card--compact { padding: 13px 0; background-color: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; }
+    .note-card__main { display: grid; gap: 6px; color: inherit; min-width: 0; }
+    .note-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+    .note-card__title { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+    .note-card__preview {
+        font-size: 0.875rem;
+        color: var(--text-faint);
+        overflow-wrap: anywhere;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .note-card__meta { font-size: 0.8125rem; color: var(--text-faint); }
+
+    .note-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+    }
+
+    .note-card__actions form { margin: 0; }
+    .note-body { margin: 0; min-width: 0; line-height: 1.7; overflow-wrap: anywhere; }
+
+    /* --- Yardimcilar -------------------------------------------------------------- */
+
+    .muted { color: var(--text-faint); }
+    .trace { color: var(--text-faint); font-size: 0.8125rem; }
+    .ui-kicker { display: block; font-size: var(--text-2xs); color: var(--text-faint); }
+    .logout-form { margin-top: 8px; max-width: 320px; }
+}
+
+@layer components {
+    /* Tema ikon kutusu grid icinde ezilmesin. */
+    [data-theme-icon] { display: grid; place-items: center; width: 19px; height: 19px; }
+    [data-theme-icon] svg { width: 100%; height: 100%; }
+    [data-theme-icon="dark"] { display: none; }
+    [data-theme="dark"] [data-theme-icon="dark"] { display: grid; }
+    [data-theme="dark"] [data-theme-icon="light"] { display: none; }
+}
+
+@layer components {
+    /* View'larda dogrudan kullanilan rozet adlari. */
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background-color: var(--surface-2);
+        color: var(--text-soft);
+        font-size: var(--text-2xs);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .chip--success { background-color: var(--accent-wash); color: var(--accent-strong); }
+    .chip--brand,
+    .chip--warning { background-color: var(--second-wash); color: var(--second-strong); }
+}
+
+/* ==========================================================================
+   ADMIN — masaustu yonelimli, ayni palet ve tipografi
+   ========================================================================== */
+
+@layer components {
+    @media (min-width: 900px) {
+        .app-role-admin .app-container { max-width: 1180px; padding-inline: 32px; }
+        .app-role-admin .app-main { padding-block: 12px 48px; }
+        .app-role-admin .app-page { gap: 28px; }
+        .app-role-admin .app-pagehead__title { font-size: 1.625rem; }
+
+        /* Filtreler tek satirda, buton yaninda. */
+        .app-role-admin .filters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            align-items: end;
+            gap: 14px 18px;
+            padding: 20px;
+        }
+
+        .app-role-admin .filters__row { display: contents; }
+        .app-role-admin .filters button { width: auto; }
+
+        /* auto-fit: eksik metrik oldugunda bos hucre birakmaz. */
+        .app-role-admin .stats { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+        .app-role-admin .data-table { font-size: 0.9375rem; }
+        .app-role-admin .data-table th,
+        .app-role-admin .data-table td { padding: 15px 18px; }
+
+        /* Yonetim listeleri iki sutun. */
+        .app-role-admin .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+}
