@@ -1,8 +1,8 @@
 # Changelog
 
-## [1.0.0] — Unreleased
+## [1.0.0](https://github.com/erenkoyuncu/trainer-roster/releases/tag/v1.0.0) — 2026-11-30
 
-First public release candidate for TrainerRoster. The release tag has not yet been published.
+First public release of TrainerRoster.
 
 ### Added
 - Mobile-first admin, trainer and member workflows for lessons, packages, credits, nutrition, measurements, calendar, notes and reports.
