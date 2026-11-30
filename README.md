@@ -2,6 +2,7 @@
 
 **Self-hosted personal trainer management, built with pure PHP.**
 
+[![Release](https://img.shields.io/github/v/release/erenkoyuncu/trainer-roster)](https://github.com/erenkoyuncu/trainer-roster/releases/latest)
 [![PHP checks](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml/badge.svg)](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml)
 [![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
 [![SQLite](https://img.shields.io/badge/SQLite-PDO-003B57)](https://www.sqlite.org/)
