@@ -1,0 +1,65 @@
+name: Release distribution assets
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag (for example v1.0.0)
+        required: true
+        default: v1.0.0
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-assets.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.release.tag_name || inputs.tag || 'v1.0.0' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Package exact release tag
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${RELEASE_TAG#v}"
+          commit="$(git rev-parse --verify "refs/tags/$RELEASE_TAG^{commit}")"
+          mkdir -p "$RUNNER_TEMP/release-assets"
+          cd "$RUNNER_TEMP/release-assets"
+          git -C "$GITHUB_WORKSPACE" archive --format=zip --prefix="trainerroster-$version/" --output="$PWD/trainerroster-$version.zip" "$commit"
+          unzip -tq "trainerroster-$version.zip"
+          if unzip -Z1 "trainerroster-$version.zip" | grep -Ei '(^|/)(\.env|node_modules|\.claude)(/|$)|\.(sqlite3?|log|zip)(-|$)' ; then
+            echo 'Unexpected private or runtime file in release package'
+            exit 1
+          fi
+          sha256sum "trainerroster-$version.zip" > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Attach missing assets to existing release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/release-assets"
+          archive="trainerroster-${RELEASE_TAG#v}.zip"
+          assets="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          if grep -Fxq "$archive" <<< "$assets" && grep -Fxq 'SHA256SUMS.txt' <<< "$assets"; then
+            echo 'Both release assets already exist; leaving them unchanged.'
+            exit 0
+          fi
+          if grep -Fxq "$archive" <<< "$assets" || grep -Fxq 'SHA256SUMS.txt' <<< "$assets"; then
+            echo 'Partial release assets already exist; refusing to overwrite.'
+            exit 1
+          fi
+          gh release upload "$RELEASE_TAG" "$archive" SHA256SUMS.txt --repo "$GITHUB_REPOSITORY"
