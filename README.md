@@ -60,6 +60,10 @@ Private personal notes are isolated from trainer notes. Access rules are enforce
 
 Pure PHP 8.3+, PDO, SQLite, server-rendered HTML, Tailwind CSS v4 and vanilla JavaScript. No Composer dependencies or separate database service are required. The bundled stylesheet is ready to use. Node.js/npm is optional for rebuilding CSS. The current layouts load Plus Jakarta Sans from Google Fonts; the application uses system fallback fonts when unavailable.
 
+## Download
+
+Download the [latest release](https://github.com/erenkoyuncu/trainer-roster/releases/latest) or the [v1.0.0 distribution ZIP](https://github.com/erenkoyuncu/trainer-roster/releases/download/v1.0.0/trainerroster-1.0.0.zip). The accompanying [SHA256SUMS.txt](https://github.com/erenkoyuncu/trainer-roster/releases/download/v1.0.0/SHA256SUMS.txt) verifies the archive's integrity. Extract the archive and follow the quick-start instructions below.
+
 ## Quick start
 
 Requirements: PHP 8.3 or later with `pdo_sqlite`, `sqlite3`, `mbstring` and `session` enabled in CLI and web SAPIs.
