@@ -56,6 +56,22 @@ TrainerRoster brings trainer–member assignments, lesson scheduling, attendance
 
 Private personal notes are isolated from trainer notes. Access rules are enforced on the server, not only in the UI.
 
+## Screenshots
+
+Real browser captures from a local installation populated exclusively with synthetic demo data.
+
+| Admin dashboard | Trainer dashboard |
+| --- | --- |
+| ![Admin dashboard](docs/screenshots/admin-dashboard.png) | ![Trainer dashboard](docs/screenshots/trainer-dashboard.png) |
+
+<p align="center">
+  <img src="docs/screenshots/login-mobile.png" alt="Mobile login" width="29%">
+  <img src="docs/screenshots/member-dashboard.png" alt="Member dashboard" width="29%">
+  <img src="docs/screenshots/login-mobile-dark.png" alt="Dark mode login" width="29%">
+</p>
+
+[Lessons](docs/screenshots/trainer-lessons.png) · [Calendar](docs/screenshots/trainer-calendar.png) · [Nutrition](docs/screenshots/member-nutrition.png) · [Measurements](docs/screenshots/member-measurements.png) · [Desktop login](docs/screenshots/login-desktop.png)
+
 ## Technology
 
 Pure PHP 8.3+, PDO, SQLite, server-rendered HTML, Tailwind CSS v4 and vanilla JavaScript. No Composer dependencies or separate database service are required. The bundled stylesheet is ready to use. Node.js/npm is optional for rebuilding CSS. The current layouts load Plus Jakarta Sans from Google Fonts; the application uses system fallback fonts when unavailable.
