@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1544 500" width="1544" height="500" role="img" aria-labelledby="title desc">
+<title id="title">TrainerRoster</title><desc id="desc">Open-source, self-hosted personal trainer management. PHP, SQLite, English and Turkish. MIT license. 232 automated regression checks.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#071d2e"/><stop offset="1" stop-color="#10475b"/></linearGradient><linearGradient id="accent" x2="1" y2="0"><stop stop-color="#1bb8b1"/><stop offset="1" stop-color="#49e6ad"/></linearGradient></defs>
+<rect width="1544" height="500" fill="url(#bg)" rx="20"/>
+<path d="M975 500Q1280 190 1544 175V500Z" fill="#13b6a0" opacity=".12"/><path d="M780 500Q1180 140 1544 95" fill="none" stroke="#47e4ae" stroke-width="2" opacity=".4"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="66" y="57" width="70" height="70" rx="18" fill="#ff7138"/>
+<g transform="translate(75 66) scale(2.17)" fill="none" stroke="#09283b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8c.6 3.3 1.6 4.3 4.9 4.9-3.3.6-4.3 1.6-4.9 4.9-.6-3.3-1.6-4.3-4.9-4.9 3.3-.6 4.3-1.6 4.9-4.9Z"/><path d="M17.6 15.2c.3 1.6.8 2.1 2.4 2.4-1.6.3-2.1.8-2.4 2.4-.3-1.6-.8-2.1-2.4-2.4 1.6-.3 2.1-.8 2.4-2.4Z"/></g>
+<text x="155" y="101" font-size="24" font-weight="700" letter-spacing="3" fill="#7de8c8">OPEN SOURCE SOFTWARE</text>
+<text x="66" y="229" font-size="90" font-weight="700" fill="#f7fafc">TrainerRoster</text>
+<text x="70" y="287" font-size="36" fill="#e0eef3">Self-hosted personal trainer management</text>
+<text x="70" y="337" font-size="25" fill="#a7c8d4">Pure PHP · PDO · SQLite · EN / TR · MIT License</text>
+<rect x="70" y="379" width="176" height="48" rx="24" fill="#43e3ad"/><text x="158" y="410" text-anchor="middle" font-size="22" font-weight="bold" fill="#08283b">v1.0.0</text>
+<rect x="265" y="379" width="337" height="48" rx="24" fill="#103a4d" stroke="#4cd7c2"/><text x="433" y="410" text-anchor="middle" font-size="21" fill="#e9f8fa">232 regression checks</text>
+<g transform="translate(1120 54)">
+<rect width="354" height="392" rx="24" fill="#0a2638" stroke="#34768b"/>
+<text x="26" y="47" font-size="20" font-weight="bold" fill="#8ae7d1" letter-spacing="2">TRAINER OPERATIONS</text>
+<g font-size="25" fill="#eef8fa">
+<rect x="26" y="73" width="302" height="53" rx="12" fill="#143d50"/><circle cx="53" cy="99" r="7" fill="#43e3ad"/><text x="74" y="108">Lessons</text>
+<rect x="26" y="137" width="302" height="53" rx="12" fill="#143d50"/><circle cx="53" cy="163" r="7" fill="#43e3ad"/><text x="74" y="172">Attendance</text>
+<rect x="26" y="201" width="302" height="53" rx="12" fill="#143d50"/><circle cx="53" cy="227" r="7" fill="#43e3ad"/><text x="74" y="236">Session credits</text>
+<rect x="26" y="265" width="302" height="53" rx="12" fill="#143d50"/><circle cx="53" cy="291" r="7" fill="#43e3ad"/><text x="74" y="300">Member tracking</text>
+</g><text x="26" y="359" font-size="20" fill="#a7c8d4">Admin · Trainer · Member</text></g></g></svg>

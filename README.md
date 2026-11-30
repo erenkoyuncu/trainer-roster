@@ -1,13 +1,29 @@
-# TrainerRoster
+<p align="center">
+  <img src="branding/trainerroster-banner.svg" alt="TrainerRoster — Self-hosted personal trainer management" width="100%">
+</p>
 
-**Self-hosted personal trainer management, built with pure PHP.**
+<h1 align="center">TrainerRoster</h1>
 
-[![Release](https://img.shields.io/github/v/release/erenkoyuncu/trainer-roster)](https://github.com/erenkoyuncu/trainer-roster/releases/latest)
-[![PHP checks](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml/badge.svg)](https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml)
-[![PHP 8.3+](https://img.shields.io/badge/PHP-8.3%2B-777BB4)](https://www.php.net/)
-[![SQLite](https://img.shields.io/badge/SQLite-PDO-003B57)](https://www.sqlite.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![Languages: EN / TR](https://img.shields.io/badge/Languages-EN%20%2F%20TR-blue)](#configuration-and-deployment)
+<p align="center">
+  <strong>Open-source personal trainer management, built with pure PHP.</strong><br>
+  Lessons, attendance, credits and member progress — on your own server.
+</p>
+
+<p align="center">
+  <a href="https://github.com/erenkoyuncu/trainer-roster/releases/latest"><img src="https://img.shields.io/github/v/release/erenkoyuncu/trainer-roster?style=flat-square" alt="Latest release"></a>
+  <a href="https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml"><img src="https://github.com/erenkoyuncu/trainer-roster/actions/workflows/ci.yml/badge.svg" alt="PHP checks"></a>
+  <img src="https://img.shields.io/badge/PHP-8.3%2B-777BB4?style=flat-square&amp;logo=php&amp;logoColor=white" alt="PHP 8.3+">
+  <img src="https://img.shields.io/badge/SQLite-PDO-003B57?style=flat-square&amp;logo=sqlite&amp;logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/Tests-232-16A34A?style=flat-square" alt="232 regression checks">
+  <img src="https://img.shields.io/badge/Languages-EN%20%2F%20TR-blue?style=flat-square" alt="English and Turkish">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/erenkoyuncu/trainer-roster/releases/latest"><strong>Latest release</strong></a> · <a href="#quick-start">Quick start</a> · <a href="#features">Features</a> · <a href="#try-a-local-demo">Local demo</a> · <a href="#architecture">Architecture</a>
+</p>
+
+---
 
 TrainerRoster brings trainer–member assignments, lesson scheduling, attendance, session credits and member progress into a single mobile-first web application. It is designed for personal trainers and small training studios that want control over their own data without a separate database server or PHP framework.
 
